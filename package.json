@@ -1,0 +1,30 @@
+{
+  "name": "expim-overview",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build && node licenses.mjs",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "bench": "node --experimental-strip-types bench.mjs",
+    "report": "node --experimental-strip-types report.mjs",
+    "start": "node --experimental-strip-types server/start.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "5.3.2",
+    "lucide-react": "1.31.0",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "sql.js": "1.13.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "@types/sql.js": "1.4.9",
+    "@vitejs/plugin-react": "5.0.4",
+    "rollup": "4.63.3",
+    "typescript": "5.9.3",
+    "vite": "6.4.6",
+    "vite-plugin-singlefile": "2.3.3"
+  }
+}

@@ -1,0 +1,196 @@
+/* Each wash moves on its own layer. Axes, data paths and hit targets stay stationary. */
+.ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+#root {
+  isolation: isolate;
+}
+.ambient i {
+  position: absolute;
+  top: -17rem;
+  left: calc(21% - 34rem);
+  width: 68rem;
+  height: 32rem;
+  background: radial-gradient(closest-side, #af83cd99, #7759a751 43%, #654a9630 62%, transparent);
+  animation: drift 13s ease-in-out -2.6s infinite alternate;
+}
+.ambient i + i {
+  left: 9%;
+  top: -11rem;
+  height: 20rem;
+  width: 41rem;
+  background: radial-gradient(closest-side, #ed9cc34d, transparent 95%);
+  animation: blush 10s ease-in-out -6.5s infinite alternate;
+}
+.ambient:after {
+  content: '';
+  position: absolute;
+  right: -26rem;
+  top: -12rem;
+  width: 51rem;
+  height: 54rem;
+  background: radial-gradient(closest-side, #8052a94f, transparent);
+  animation: edge 17s ease-in-out -3s infinite alternate;
+}
+@keyframes drift {
+  0% {
+    transform: translate3d(-12%, 0, 0) rotate(-8deg) scaleX(0.85);
+    opacity: 0.77;
+  }
+  54% {
+    transform: translate3d(9%, 5%, 0) rotate(7deg) scaleX(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(27%, -5%, 0) rotate(-10deg) scaleX(0.9);
+    opacity: 0.69;
+  }
+}
+@keyframes blush {
+  0% {
+    transform: translate3d(34%, 8%, 0) rotate(-15deg);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(-23%, -8%, 0) rotate(21deg);
+    opacity: 1;
+  }
+}
+@keyframes edge {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.37;
+  }
+  100% {
+    transform: translate3d(-16%, 74%, 0);
+    opacity: 0.75;
+  }
+}
+.kpi.featured {
+  isolation: isolate;
+}
+.kpi.featured:before {
+  inset: -12%;
+  background-size: 100% 100%;
+  background-image: radial-gradient(
+    ellipse 55% 83% at 46% 12%,
+    transparent 68%,
+    #64468175 86%,
+    #ae81dfb5 96%,
+    #e0c3ff 99%,
+    #f3e8ff 99.95%,
+    #be91f6 100.6%,
+    #6e518e 103%,
+    #261c36 113%,
+    #13121e 119%
+  );
+  mask-image: radial-gradient(ellipse 54% 60% at 92% 91%, #000 26%, #000b 57%, transparent 100%);
+  transform-origin: 75% 65%;
+  animation: orbit 7.5s ease-in-out -2s infinite alternate;
+}
+.featured:after {
+  content: '';
+  position: absolute;
+  inset: -55% 0;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(ellipse 55% 39% at 100% 61%, #f396ce52, transparent);
+  animation: rose 6s ease-in-out -4s infinite alternate;
+}
+@keyframes orbit {
+  from {
+    translate: 1.6% 3%;
+    rotate: -3deg;
+    scale: 1.06 0.98;
+  }
+  to {
+    translate: -0.6% -2%;
+    rotate: 5deg;
+    scale: 0.98 1.06;
+  }
+}
+@keyframes rose {
+  from {
+    opacity: 0.3;
+    transform: translate3d(0, 9%, 0) scaleY(0.88);
+  }
+  to {
+    opacity: 0.95;
+    transform: translate3d(0, -14%, 0) scaleY(1.24);
+  }
+}
+.plot-glow {
+  animation: tide 9s ease-in-out -2.5s infinite alternate;
+  pointer-events: none;
+}
+@keyframes tide {
+  0% {
+    transform: translateX(-280px);
+    opacity: 0.75;
+  }
+  57% {
+    transform: translateX(135px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(415px);
+    opacity: 0.65;
+  }
+}
+.pie svg {
+  filter: drop-shadow(0 0 11px #a670ed24);
+}
+.pie-stop {
+  animation: light 6s ease-in-out -3s infinite alternate;
+}
+@keyframes light {
+  from {
+    stop-opacity: 0.09;
+  }
+  to {
+    stop-opacity: 0.32;
+  }
+}
+.primary.add {
+  background: linear-gradient(112deg, #ddbcff, #c39bf5, #f4c1e1, #c8a9ff, #dfb8ff) 0% 50% / 300% 100%;
+  animation: sheen 11s ease-in-out -2s infinite alternate;
+}
+@keyframes sheen {
+  to {
+    background-position: 100% 50%;
+  }
+}
+.kpi-label svg:last-child,
+.row-end {
+  transition:
+    transform 0.28s ease,
+    background-color 0.28s ease;
+}
+@media (hover: hover) {
+  .kpi:hover svg:last-child {
+    transform: translate(1.5px, -1.5px);
+  }
+  .gridtable button:hover .row-end {
+    transform: translateX(3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  dialog::backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.still *,
+.still *::before,
+.still *::after,
+.still dialog::backdrop {
+  animation: none !important;
+  transition: none !important;
+}
